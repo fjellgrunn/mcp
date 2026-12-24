@@ -1,6 +1,6 @@
 {
   "name": "@fjell/mcp",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "description": "Read-only Model Context Protocol tools for a configured Fjell workspace.",
   "license": "Apache-2.0",
   "private": true,
@@ -40,7 +40,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@fjell/doctor": "https://codeload.github.com/fjellgrunn/doctor/tar.gz/0be3ee6253baaee9c134311eceb9102a8e7e469f"
+    "@fjell/doctor": "https://codeload.github.com/fjellgrunn/doctor/tar.gz/b7787c419c9eb71ecf192093a2cefa38d7ced431"
   },
   "bin": {
     "fjell-mcp": "dist/cli.js"

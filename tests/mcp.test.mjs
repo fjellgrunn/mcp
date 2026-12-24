@@ -139,3 +139,40 @@ test("no paths or project data in startup error", () => {
   a.equal(p.stdout, "");
   a.doesNotMatch(p.stderr, /customer-secret/);
 });
+
+test("server version follows the package and malformed notifications do not advance the handshake", () => {
+  const server = service(f);
+  const hello = server.handle(init);
+  a.equal(
+    hello.result.serverInfo.version,
+    JSON.parse(readFileSync("package.json", "utf8")).version,
+  );
+  a.equal(server.handle({ ...ready, params: [] }), undefined);
+  a.equal(server.handle(call("fjell_doctor")).error.code, -32002);
+  server.handle({ ...ready, params: { _meta: { "client/agent": true } } });
+  a.equal(
+    server.handle(call("fjell_doctor")).result.structuredContent.ok,
+    true,
+  );
+  a.equal(
+    server.handle({
+      ...call("fjell_doctor"),
+      params: { name: "fjell_doctor", _meta: [] },
+    }).error.code,
+    -32602,
+  );
+});
+test("the 64 KiB payload limit excludes the entire line ending", async () => {
+  const ping = JSON.stringify({ jsonrpc: "2.0", id: 77, method: "ping" });
+  const exact = ping.padEnd(MAX_FRAME);
+  async function* frames() {
+    yield Buffer.from(exact + "\r");
+    yield Buffer.from("\n" + exact + "\n" + exact + " \r\n" + ping);
+  }
+  const answers = [];
+  for await (const line of serve(f, frames())) answers.push(JSON.parse(line));
+  a.deepEqual(
+    answers.map((x) => x.error?.code ?? x.id),
+    [77, 77, -32600, 77],
+  );
+});

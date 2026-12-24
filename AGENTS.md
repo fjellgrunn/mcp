@@ -1,6 +1,6 @@
 # Working on mcp
 
-Read-only Model Context Protocol tools for a configured Fjell workspace. This is a source preview. Read the [README](README.md) and
+Read-only Model Context Protocol tools for a configured Fjell workspace. This is a source release. Read the [README](README.md) and
 [playbook](docs/playbooks.md). Use only local synthetic data for checks.
 A projection is insufficient for a replacement. Preserve typed IDs, including
 zero, immediate-parent-first containment and independent references. Never

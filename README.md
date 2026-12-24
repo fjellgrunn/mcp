@@ -6,7 +6,7 @@ report. A local operator chooses a single bounded project file when starting
 the server. The client receives counts and diagnostic guidance. No tool takes
 a path, URL, record, query, account, credential or operation argument.
 
-**Source preview** · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md)
+**Source release 0.1.0** · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md)
 
 ## Try an actual client session
 
@@ -59,7 +59,7 @@ Restart with a newly reviewed project to refresh it.
 This server implements a stdio subset of MCP including initialization,
 notifications, ping, tool discovery and calls. It negotiates protocol versions
 from 2024-11-05 through 2025-11-25. Input is newline-delimited JSON-RPC 2.0
-with a 64 KiB maximum frame and one request per line. Startup JSON is bounded
+with a 64 KiB maximum payload per line. Both LF and CRLF line endings are accepted. Startup JSON is bounded
 to 8 MiB and 64 container levels. Duplicate keys and unsafe numeric tokens
 are rejected. Keep stdout dedicated to protocol messages. No HTTP listener,
 filesystem discovery, storage access after initialization, remote requests

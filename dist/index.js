@@ -80,9 +80,12 @@ export function service(project) {
             request.jsonrpc !== "2.0" ||
             typeof request.method !== "string")
             return failure(null, -32600, "Invalid request");
+        const params = Object.hasOwn(request, "params") ? request.params : {};
+        const validParams = obj(params) && (!Object.hasOwn(params, "_meta") || obj(params._meta));
         if (!Object.hasOwn(request, "id")) {
             if (request.method === "notifications/initialized" &&
-                state === "initializing")
+                state === "initializing" &&
+                validParams)
                 state = "ready";
             return undefined;
         }
@@ -90,8 +93,7 @@ export function service(project) {
         if (!((typeof id === "string" && id.length <= 256) ||
             (typeof id === "number" && Number.isSafeInteger(id))))
             return failure(null, -32600, "Invalid request");
-        const params = Object.hasOwn(request, "params") ? request.params : {};
-        if (!obj(params))
+        if (!validParams)
             return failure(id, -32602, "Invalid params");
         if (request.method === "ping")
             return success(id, {});
@@ -110,7 +112,7 @@ export function service(project) {
                     ? params.protocolVersion
                     : revisions[0],
                 capabilities: { tools: { listChanged: false } },
-                serverInfo: { name: "fjell-mcp", version: "0.1.0-alpha.1" },
+                serverInfo: { name: "fjell-mcp", version: "0.1.0" },
                 instructions: "Read-only checks of a fixed local snapshot. Check available and ok. No live data or write tools.",
             });
         }
@@ -140,11 +142,12 @@ export const MAX_FRAME = 65536;
 export async function* serve(project, input) {
     const session = service(project), decoder = new TextDecoder("utf-8", { fatal: true });
     let length = 0, discard = false;
-    const buffer = new Uint8Array(MAX_FRAME);
+    // Allow one extra byte for a carriage return in CRLF framing.
+    const buffer = new Uint8Array(MAX_FRAME + 1);
     function finish() {
-        const size = length;
+        const size = length > 0 && buffer[length - 1] === 13 ? length - 1 : length;
         length = 0;
-        if (discard) {
+        if (discard || size > MAX_FRAME) {
             discard = false;
             return JSON.stringify(failure(null, -32600, "Frame too large"));
         }
@@ -171,7 +174,7 @@ export async function* serve(project, input) {
                     yield s;
                 continue;
             }
-            if (length === MAX_FRAME)
+            if (length === buffer.length)
                 discard = true;
             if (!discard)
                 buffer[length++] = byte;
