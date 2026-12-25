@@ -1,4 +1,10 @@
+[![Fjell MCP · Agent tools. Local checks for coding agents.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/mcp.jpg)](https://getfjell.com/agents.html#portable)
+
+[Field guide](https://getfjell.com/agents.html#portable) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell MCP
+
+> Give an agent the diagnostic counts from a chosen local report. Verify the tool output contains no customer records.
 
 Give an agent six read-only [Model Context Protocol](https://modelcontextprotocol.io/)
 tools over one precomputed [Fjell Doctor](https://github.com/fjellgrunn/doctor)
