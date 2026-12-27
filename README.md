@@ -1,16 +1,10 @@
-[![Fjell MCP · Agent tools. Local checks for coding agents.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/mcp.jpg)](https://getfjell.com/agents.html#portable)
+# Fjell Doctor MCP server
 
-[Field guide](https://getfjell.com/agents.html#portable) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+This local [Model Context Protocol](https://modelcontextprotocol.io/) server exposes six read-only checks from a [Fjell Doctor](https://github.com/fjellgrunn/doctor) report. It reads one JSON project at startup. The client receives diagnostic codes and counts over stdio.
 
-# Fjell MCP
+The operator chooses the project file. Each tool takes an empty object (`{}`) and cannot select another file, issue a query or update a record. For live application data, see [Application MCP](https://github.com/fjellgrunn/application-mcp).
 
-> Give an agent the diagnostic counts from a chosen local report. Verify the tool output contains no customer records.
-
-Give an agent six read-only [Model Context Protocol](https://modelcontextprotocol.io/)
-tools over one precomputed [Fjell Doctor](https://github.com/fjellgrunn/doctor)
-report. A local operator chooses a single bounded project file when starting
-the server. The client receives counts and diagnostic guidance. No tool takes
-a path, URL, record, query, account, credential or operation argument.
+[Run a diagnostic check](https://getfjell.com/agents.html#portable) · [API reference](agent/api.md)
 
 **Source release 0.1.0** · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md)
 
@@ -43,16 +37,18 @@ with absolute paths after running `npm run build`.
 }
 ```
 
-## Ask focused questions
+<a id="ask-focused-questions"></a>
 
-| Tool | Example question |
+## Tools and results
+
+| Tool | Check |
 | --- | --- |
-| `fjell_doctor` | Which checks ran, and what should I fix first? |
-| `fjell_identity` | Could two keys collapse in a string-normalizing cache? |
-| `fjell_transfer_plan` | How many records would be created or conflict? |
-| `fjell_contracts` | Do the API answers agree with the business contract? |
-| `fjell_graph_explain` | What is the maximum number of reads for this selection? |
-| `fjell_package_check` | Does the supplied lock show conflicting Fjell installations? |
+| `fjell_doctor` | Completed checks and recommended actions |
+| `fjell_identity` | Typed keys that could collide after conversion to strings |
+| `fjell_transfer_plan` | Counts of proposed creates and conflicts |
+| `fjell_contracts` | Differences between API results and contract expectations |
+| `fjell_graph_explain` | Read budget for a graph selection |
+| `fjell_package_check` | Conflicts in a supplied npm lockfile |
 
 Use `{}` for every tool. Read `structuredContent.available` before interpreting
 `ok`. An absent optional input is unavailable. Diagnostic findings are normal
